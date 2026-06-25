@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索商品" value="{{keyword}}" bindinput="onKeywordInput" bindconfirm="onSearch" />
+    <picker bindchange="onCategoryChange" value="{{categoryIndex}}" range="{{categoryNames}}">
+      <view class="category-picker">{{categoryNames[categoryIndex] || '全部分类'}}</view>
+    </picker>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-list" wx:if="{{products.length > 0}}">
+    <view class="product-item card" wx:for="{{products}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image class="product-image" src="{{item.images[0].image_url || '/images/placeholder.png'}}" mode="aspectFill" />
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-price-row">
+          <text class="product-price">¥{{item.min_price || '暂无'}}</text>
+          <text class="sold-out-tag" wx:if="{{item.sold_out}}">售罄</text>
+        </view>
+        <view class="product-category" wx:if="{{item.category}}">{{item.category.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && products.length === 0}}">
+    <text>暂无商品数据</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<view class="container" wx:if="{{product}}">
+  <!-- 图片轮播 -->
+  <swiper class="swiper" indicator-dots="{{product.images.length > 1}}" autoplay circular>
+    <swiper-item wx:for="{{product.images}}" wx:key="id">
+      <image class="swiper-image" src="{{item.image_url}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 商品信息 -->
+  <view class="card info-card">
+    <view class="product-name">{{product.name}}</view>
+    <view class="product-category" wx:if="{{product.category}}">{{product.category.name}}</view>
+    <view class="product-price">¥{{selectedSku.price || product.min_price || '暂无'}}</view>
+    <view class="product-desc" wx:if="{{product.description}}">{{product.description}}</view>
+    <view class="sold-out-banner" wx:if="{{product.sold_out}}">该商品已售罄</view>
+  </view>
+
+  <!-- SKU选择 -->
+  <view class="card sku-card" wx:if="{{product.skus.length > 0}}">
+    <view class="section-title">规格选择</view>
+    <view class="sku-list">
+      <view
+        class="sku-item {{selectedSku.id === item.id ? 'active' : ''}}"
+        wx:for="{{product.skus}}"
+        wx:key="id"
+        bindtap="selectSku"
+        data-index="{{index}}"
+      >
+        {{item.spec_name}} (库存:{{item.stock}})
+      </view>
+    </view>
+    <view class="stock-tip" wx:if="{{selectedSku && selectedSku.stock === 0}}">该规格已售罄</view>
+  </view>
+
+  <!-- 工艺介绍 -->
+  <view class="card" wx:if="{{product.craft_intro}}">
+    <view class="section-title">工艺介绍</view>
+    <view class="section-content">{{product.craft_intro}}</view>
+  </view>
+
+  <!-- 传承人信息 -->
+  <view class="card" wx:if="{{product.artisan_info}}">
+    <view class="section-title">传承人信息</view>
+    <view class="section-content">{{product.artisan_info}}</view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="btn-default" bindtap="onFavorite">收藏</button>
+    <button class="btn-primary" bindtap="onBuy" disabled="{{product.sold_out || (selectedSku && selectedSku.stock === 0)}}">立即购买</button>
+  </view>
+</view>
+
+<view class="loading-state" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
